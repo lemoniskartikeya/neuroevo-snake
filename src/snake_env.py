@@ -18,8 +18,8 @@ class SnakeEnv:
           max_idle=100 means “if the snake wanders 100 moves without eating, we stop the game.”
             """
         
-        if size < 3:
-            raise ValueError("Board size must be at least 3")
+        if size < 5:  # FIX: was 3, the 3 cell snake does not fit on smaller boards
+            raise ValueError("Board size must be at least 5")  # FIX: message updated
         if max_idle <= 0:
             raise ValueError("max_idle must be positive")
 
@@ -235,25 +235,26 @@ class SnakeEnv:
         # This length (12) must match the first layer size of the MLP.
 
 
+# FIX: tests now only run when this file is run directly, not when imported
+if __name__ == "__main__":
+    env = SnakeEnv(seed=1)
 
-env = SnakeEnv(seed=1)
-
-print(env.snake)
-env.step(0)
-print(env.snake)
-env.step(1)
-print(env.snake)
-env.step(2)
-print(env.snake)
-env.step(2)
-print(env.snake)
-
-for _ in range(10):
+    print(env.snake)
     env.step(0)
-print(env.done)
+    print(env.snake)
+    env.step(1)
+    print(env.snake)
+    env.step(2)
+    print(env.snake)
+    env.step(2)
+    print(env.snake)
 
-env = SnakeEnv(seed=1)
-env.food = (4, 4)             # force the food so we know the answer
-print(env.observe())
-# expected: [0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
-print(len(env.observe()))
+    for _ in range(10):
+        env.step(0)
+    print(env.done)
+
+    env = SnakeEnv(seed=1)
+    env.food = (4, 4)             # force the food so we know the answer
+    print(env.observe())
+    # expected: [0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0]  # FIX: food at (4,4) is up AND left
+    print(len(env.observe()))
